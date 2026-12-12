@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "type": "NameError",
+  "message": "name 'c' is not defined",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/demetri-terzopoulos/study/actor_preflight.py\", line 11, in <module>\n    actor(torch.zeros(1,90),torch.zeros(1,1,64),torch.ones(1,1),deterministic=True)\n  File \"/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/omid-abari/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1511, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/omid-abari/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py\", line 1520, in _call_impl\n    return forward_call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/demetri-terzopoulos/sources/upstream/mappo/onpolicy/algorithms/r_mappo/algorithm/r_actor_critic_tom.py\", line 77, in forward\n    obs = c\n          ^\nNameError: name 'c' is not defined\n",
+  "scope": "Unmodified released actor, synthetic shape smoke test, no trained weights or rewards",
+  "upstream_pin": "8e7513a71b38b6afc4006a618bfdbc0b12afe6fe"
+}

@@ -1,0 +1,17 @@
+{
+  "patches": [
+    {
+      "file": "onpolicy/algorithms/utils/tom.py",
+      "source_sha256": "9c73dae4c1b97558d0039ab8e9fc31251fdec0926821e1a9056295afe8a0c814",
+      "repaired_sha256": "b0ad0835d901c471deeb0dc2dfec9f9f613e073e4e8d98b4ccc892fcbb9f6e91",
+      "replacements": 1
+    },
+    {
+      "file": "onpolicy/algorithms/r_mappo/algorithm/r_actor_critic_tom.py",
+      "source_sha256": "43602466c54ba8b0cdfc3fe22dc2621d713e1a6283e48e57af426d5a3a2a1a0a",
+      "repaired_sha256": "df166edea05a4d5a84324d654f2ae935957c6af373b6eb7849d1cb71074326e3",
+      "replacements": 2
+    }
+  ],
+  "scope": "Local preparation repairs only; no trained checkpoint or reward claim"
+}

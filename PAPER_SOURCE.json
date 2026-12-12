@@ -1,0 +1,15 @@
+{
+  "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/07c7ea6b89aa8381a8bc927e70d67fe0-Paper-Conference.pdf",
+  "sha256": "698de1090d2ff6fd883f66f2302f0848fba54686695562bcd911b1a14627842d",
+  "full_reading": "complete:all18pages/1040layoutlines,appendicesA.1\u2013A.10andreferences",
+  "reading_ranges": [
+    "1\u2013150",
+    "151\u2013300",
+    "301\u2013450",
+    "451\u2013600",
+    "601\u2013750",
+    "751\u2013900",
+    "901\u20131040"
+  ],
+  "figure_visual_audit": "not yet performed"
+}

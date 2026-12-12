@@ -1,0 +1,52 @@
+{
+  "upstream_pin": "8e7513a71b38b6afc4006a618bfdbc0b12afe6fe",
+  "torch": "2.2.2",
+  "device": "CPU",
+  "tests": [
+    {
+      "blocks": 2,
+      "declared_input": 14,
+      "actual_weight_shape": [
+        7,
+        28
+      ],
+      "success": false,
+      "error": "mat1 and mat2 shapes cannot be multiplied (1x14 and 28x7)"
+    },
+    {
+      "blocks": 3,
+      "declared_input": 21,
+      "actual_weight_shape": [
+        7,
+        28
+      ],
+      "success": false,
+      "error": "mat1 and mat2 shapes cannot be multiplied (1x21 and 28x7)"
+    },
+    {
+      "blocks": 4,
+      "declared_input": 28,
+      "actual_weight_shape": [
+        7,
+        28
+      ],
+      "success": true,
+      "output_shape": [
+        1,
+        7
+      ]
+    },
+    {
+      "blocks": 5,
+      "declared_input": 35,
+      "actual_weight_shape": [
+        7,
+        28
+      ],
+      "success": false,
+      "error": "mat1 and mat2 shapes cannot be multiplied (1x35 and 28x7)"
+    }
+  ],
+  "scope": "Native initialization shape smoke test, not trained inference or reward evaluation",
+  "source_sha256": "9c73dae4c1b97558d0039ab8e9fc31251fdec0926821e1a9056295afe8a0c814"
+}

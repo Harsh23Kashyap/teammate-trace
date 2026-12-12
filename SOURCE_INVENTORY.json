@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/RuoyanLi2002/Inverse-Attention-Agents-in-Multi-Agent-Systems",
+  "pin": "8e7513a71b38b6afc4006a618bfdbc0b12afe6fe",
+  "tracked_files": 443,
+  "tracked_model_or_data_files": [
+    "targfupdate/ExpertDatasets/Circle_Examples.pth",
+    "targfupdate/ExpertDatasets/Circle_Examples_6balls.pth",
+    "targfupdate/ExpertDatasets/Cluster_Examples.pth"
+  ],
+  "trained_checkpoint_found": false,
+  "checkpoint_scope": "Tracked file extension inventory and README/load references inspected; no assertion about unpublished or externally shared artifacts",
+  "module_reading": {
+    "tom.py": "256linesallEOF",
+    "attention.py": "31linesallEOF",
+    "inversenet.py": "212linesallEOF",
+    "actor": "all633linesreadEOF, chunks1\u2013180,181\u2013240,241\u2013368,369\u2013405,406\u2013530,531\u2013660"
+  },
+  "upstream_tracked_diff": "",
+  "first_environment_import_failure": "ModuleNotFoundError: absl; corrected by local --target installation of absl-py2.0.0",
+  "preflight_python_environment": "Existing omid-abari environment read-only,torch2.2.2CPU; own build/pydeps supplies absl"
+}

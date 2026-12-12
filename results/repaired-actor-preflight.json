@@ -1,0 +1,35 @@
+{
+  "scope": "Random initialization and authored tensor smoke test only; no task reward or trained checkpoint",
+  "tests": [
+    {
+      "agents": 2,
+      "success": true,
+      "input_width": 26,
+      "action_shape": [
+        5,
+        5
+      ],
+      "forward_evaluate_logp_agrees": true
+    },
+    {
+      "agents": 3,
+      "success": true,
+      "input_width": 54,
+      "action_shape": [
+        5,
+        5
+      ],
+      "forward_evaluate_logp_agrees": true
+    },
+    {
+      "agents": 4,
+      "success": true,
+      "input_width": 90,
+      "action_shape": [
+        5,
+        5
+      ],
+      "forward_evaluate_logp_agrees": true
+    }
+  ]
+}
