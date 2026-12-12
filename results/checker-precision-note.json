@@ -1,0 +1,6 @@
+{
+  "first_check": "Failed 1e-12 pooling tolerance; native probabilities use float32 logarithm/sum before float64 softmax",
+  "measured_max_probability_difference": 3.356400794518599e-07,
+  "correction": "Use2e-6 floating-point pooling tolerance; keep all choice/score assertions exact; no input/model/result changes",
+  "first_check_preserved": "results/first-check-failure.txt"
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/sessions/new-faculty-research-2026-12-12/projects/demetri-terzopoulos/study/check.py", line 34, in <module>
+    p=np.array(r['frame_probabilities']);temporal=softmax(np.log(np.maximum(p,1e-12)).sum(0));assert np.max(np.abs(temporal-r['temporal_probabilities']))<1e-12
+                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
