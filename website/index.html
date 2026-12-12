@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A trained inverse-network experiment: use four observations to choose a free landmark, then replay the actual native physics."
+    />
+    <title>Teammate Trace — infer a goal, leave room for a teammate</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to trajectory desk</a>
+    <header>
+      <a class="brand" href="#">Teammate Trace</a>
+      <nav aria-label="Main">
+        <a href="#desk">Try a scene</a><a href="#study">Study notes</a
+        ><button id="theme">Dark view</button>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">An inverse-attention extension study</p>
+          <h1>Where are they going?<br />Leave yourself a different goal.</h1>
+          <p class="lede">
+            Four observations helped the learned planner cover every landmark in
+            273 of 384 comparisons. One observation managed 201. Follow the
+            motion—and inspect where the extra evidence made things worse.
+          </p>
+          <a href="#desk" class="action">Open the trajectory desk</a>
+        </div>
+        <div class="intro-result" role="group" aria-label="Paired study result">
+          <strong>90 helped<br /><span>18 hurt</span></strong>
+          <p>
+            276 ties. The control that knows the motion generator still did
+            better overall.
+          </p>
+          <p class="quiet">
+            96 authored scenes, four newly trained model seeds. Not the paper’s
+            pretrained agents or rewards.
+          </p>
+        </div>
+      </section>
+      <section id="desk" tabindex="-1">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Trajectory desk</p>
+            <h2>Read the intent. Replay the choice.</h2>
+          </div>
+          <button id="export" disabled>Download this scene</button>
+        </div>
+        <p id="status" role="status">Loading checked trajectories…</p>
+        <button id="retry" hidden>Retry evidence</button>
+        <div class="controls">
+          <label>Physical scene<select id="scene" disabled></select></label
+          ><label
+            >Trained model seed<select id="seed" disabled>
+              <option>11</option>
+              <option>23</option>
+              <option>37</option>
+              <option>53</option>
+            </select></label
+          >
+        </div>
+        <div id="workspace" hidden>
+          <fieldset>
+            <legend>Choose a planning method</legend>
+            <button id="temporal">Four observations</button
+            ><button id="single">One observation</button
+            ><button id="known_motion">Known motion control</button
+            ><button id="nearest">Nearest goal</button
+            ><button id="oracle">Hidden-goal oracle</button>
+          </fieldset>
+          <div class="stage">
+            <div class="field">
+              <svg
+                id="map"
+                viewBox="-1.12 -1.12 2.24 2.24"
+                role="img"
+                aria-label="Saved native trajectories of a focal agent and its teammates"
+              ></svg>
+              <div class="legend">
+                <span class="focal-key"></span> Focal agent
+                <span class="peer-key"></span> Teammates
+                <span class="goal-key"></span> Landmarks
+              </div>
+              <p id="trajectory-text" class="quiet"></p>
+            </div>
+            <div class="decision" role="group" aria-label="Planning result">
+              <p class="eyebrow" id="method-name"></p>
+              <h3 id="choice"></h3>
+              <p id="outcome"></p>
+              <div id="comparisons"></div>
+              <p id="method-note" class="quiet"></p>
+            </div>
+          </div>
+          <div class="playback">
+            <div class="play-row">
+              <button id="play">Play saved rollout</button
+              ><button id="next">Next frame</button
+              ><button id="restart">Restart</button
+              ><output id="frame-label"></output>
+            </div>
+            <label
+              >Native simulation frame<input
+                id="frame"
+                type="range"
+                min="0"
+                max="120"
+                value="0"
+            /></label>
+            <p id="motion-note" class="quiet">
+              Playback steps through saved native positions. It does not run a
+              new model or interpolate a new trajectory.
+            </p>
+          </div>
+          <details>
+            <summary>
+              What each teammate’s inferred goal distribution says
+            </summary>
+            <p>
+              These are outputs from a newly trained supervised network on
+              authored relative coordinates. They have not been calibrated as
+              confidence estimates.
+            </p>
+            <div id="probabilities"></div>
+          </details>
+          <details>
+            <summary>Find a regression</summary>
+            <p>
+              These scenes contain at least one model seed where four
+              observations reduced intended landmark coverage. Choose a scene,
+              then compare the seeds.
+            </p>
+            <div id="regressions"></div>
+          </details>
+        </div>
+      </section>
+      <section id="study">
+        <h2>More evidence helps here. It does not settle the problem.</h2>
+        <div
+          class="study-bars"
+          role="group"
+          aria-label="Full landmark coverage counts out of 384"
+        >
+          <div><span>One observation</span><strong>201 / 384</strong></div>
+          <div><span>Four observations</span><strong>273 / 384</strong></div>
+          <div><span>Known motion</span><strong>304 / 384</strong></div>
+          <div><span>Hidden-goal oracle</span><strong>384 / 384</strong></div>
+        </div>
+        <details>
+          <summary>Paper and the boundary of this extension</summary>
+          <p>
+            <a
+              href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/07c7ea6b89aa8381a8bc927e70d67fe0-Abstract-Conference.html"
+              >Inverse Attention Agents for Multi-Agent Systems</a
+            >, by Long, Li, Zhao, Gao and Terzopoulos, ICLR 2025, learns to
+            infer teammate attention and update an agent’s own attention. It
+            already studies partial visibility and identifies variable teammate
+            inputs as future work.
+          </p>
+          <p>
+            The released repository contains no trained policy, inverse or
+            gradient-field checkpoint in its tracked inventory. This study
+            trains its unmodified inverse-network module from scratch on an
+            authored goal-inference task. Relative coordinates occupy two of 32
+            input features; the other-agent field is empty and the wall field is
+            zero. Intended goals are the supervised labels, not the paper’s
+            learned attention weights. This is not a reproduction of MAPPO,
+            gradient-field training, the paper’s rewards or human experiments.
+          </p>
+        </details>
+        <details>
+          <summary>How the task and controls work</summary>
+          <p>
+            Three, four or six landmarks; one fewer teammate than landmarks; two
+            force-noise settings. Teammates have distinct hidden goals. The
+            focal agent observes four actual force/position pairs. Its planner
+            chooses the goal with the highest predicted probability of remaining
+            unoccupied.
+          </p>
+          <p>
+            The extension pools four learned distributions by summing log
+            probabilities. The known-motion control instead uses the authored
+            Gaussian force generator and its known noise level. The oracle uses
+            hidden intentions. After choice, a fixed scripted controller moves
+            all agents through 120 native physics steps. Collisions are
+            disabled. This isolates a goal-choice task; it is not a learned
+            policy or the paper’s collision-enabled scenario.
+          </p>
+        </details>
+        <details>
+          <summary>Validation, failures and source files</summary>
+          <p>
+            Four models were trained for a fixed 500 steps on 8,192 examples;
+            1,024 separate validation examples did not select a checkpoint. The
+            96 evaluation scenes and every candidate trajectory were frozen
+            before training. Across 384 model/scene pairs, temporal planning
+            improved intended coverage 90 times, tied 276 and worsened it 18
+            times.
+          </p>
+          <p>
+            Independent NumPy inference checked 5,120 predictions from saved
+            weights. Independent dynamics replay checked 235,520 agent steps. A
+            fresh complete run reproduced all six output files byte for byte.
+            The first checker’s float32 tolerance failure and the original
+            actor’s integration failures are preserved. Discrete choices and
+            scores remained exact.
+          </p>
+          <p>
+            <a href="https://github.com/Harsh23Kashyap/teammate-trace"
+              >Repository, prospective protocol, raw scenes and results</a
+            >. These are authored finite comparisons, not independent population
+            draws, calibrated intent probabilities or a general claim that more
+            observations improve coordination.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <p>Harsh Kashyap · A bounded goal-inference experiment</p>
+      <a href="https://github.com/Harsh23Kashyap/teammate-trace"
+        >Code and evidence</a
+      >
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

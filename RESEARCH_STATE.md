@@ -1,29 +1,11 @@
-# Demetri Terzopoulos — current research state
+# Demetri Terzopoulos — completed local study and application
 
-## Completed
+The full 18-page paper and core inference/actor modules have been read. Native integration failures, isolated preparation repairs and missing original field checkpoints are preserved. The scientific extension uses the unmodified released inverse network and physics, not the repaired actor.
 
-- Official UCLA current-role and original-contact exclusion check saved in the campaign census directory.
-- Full ICLR 2025 paper read: 18 pages, 1,040 layout lines, appendices A.1–A.10 and references. Rendered figures have not been visually audited.
-- Author implementation acquired at `8e7513a71b38b6afc4006a618bfdbc0b12afe6fe`.
-- Read all of `attention.py` (31 lines), `inversenet.py` (212 lines), `tom.py` (256 lines) and `r_actor_critic_tom.py` (633 lines). Other imports were inspected selectively, not exhaustively.
-- Tracked model/data inventory contains three synthetic expert dataset files. No trained policy, inverse-attention or gradient-field checkpoint was found in the tracked file inventory or README. This says nothing about unpublished artifacts.
-- Native initializer smoke test: declared widths of two, three and five blocks fail because the actual weight matrix has four blocks. Four blocks runs.
-- Unmodified actor smoke test stops at `obs = c`, with `NameError`. Before that, import required `absl-py`; the missing dependency was installed in project-local `build/pydeps`, leaving existing environments unchanged.
-- Three exact local-copy repairs: reshape observations as in the existing evaluation path; allocate the initializer using its declared input dimension; compute same-type block count rather than hard-code three in the actor constructor.
-- Repaired Spread actor executes for two, three and four agents, batch five, with deterministic finite outputs. Forward and evaluate-actions log-probabilities agree. Models are randomly initialized; no task rewards or trained-agent quality are claimed.
+A prospective supervised goal-inference study is complete: 8,192 training examples, 1,024 validation examples, four fixed model seeds, 96 authored scenes and all candidate physical trajectories. Four observations help coverage in 90 model/scene pairs, tie in 276 and hurt in 18. Full coverage is 273 versus 201 for one observation, below the known-motion control's 304. These are finite authored outcomes, not the paper's pretrained policies, learned gradient fields, MARL training or human experiments.
 
-## Paper interpretation
+Independent saved-weight inference, physical replay, discrete choices and coverage checks pass. The first floating-point checker failure is retained. Fresh training and evaluation reproduce all six scientific output files byte for byte. Secondary goal-inference accuracy and goal-count/noise groups are in results/secondary.json. The frozen science is sealed.
 
-The work infers teammate attention from observations and previous actions, then uses the inferred weights to update the focal agent. It already evaluates partial visibility, so a simple radius sweep is not a new extension. It explicitly leaves arbitrary numbers of inferred teammate weights and cross-type inference as future work.
+The Teammate Trace application is built and natively checked across all 96 scene selectors, four seeds and five methods. It replays actual saved native positions, supports finite motion/manual stepping, regression inspection and actual JSON export. A real missing-file failure disabled dependent controls and recovered through Retry. Phone390/tablet800 did not overflow; six-agent phone map inspected. Keyboard skip and source disclosures passed. Playback centering and offscreen pause were repaired and rechecked. Automated final accessibility checks: zero violations,40passes,6SVGcontrastincompletes in each theme. Spoken-reader, native200%zoom and OS reduced-motion emulation remain unverified.
 
-The paper's task rewards, large training runs, pretrained policies, human experiments and reported performance have not been reproduced. Appendix Table 11 contains exceptions to its accompanying blanket best-performance statement; this is a reading observation, not a new experimental result.
-
-## Next work, not yet frozen
-
-1. Inspect and exercise the released observation/environment and gradient-field construction path. Preserve missing artifact and import failures. Do not silently replace trained fields with raw distances and call it the original agent.
-2. Design a substantive study of variable teammate availability or count, with an explicit permutation/visibility-aware update mechanism, a strong control and a meaningful coordination outcome. Freeze authored inputs, training budget, seeds, independent evaluation split and failure rules before outcomes.
-3. If a reduced or newly trained model is necessary, label it clearly and distinguish it from the paper's trained artifacts. A shape repair alone does not complete this research project. Neither does a random-weight invariance test establish improved cooperation.
-4. Independently validate results and reproduce the run before presenting them.
-5. Build the interactive application around the actual outcomes, including negative results and a useful task. Complete native UI, responsive, error/export, accessibility and deployment verification.
-
-No public repository or website exists yet. No Gmail, email, Slack or LinkedIn actions were performed. The original 294 remain excluded.
+Public repository, deployment and actual hosted-file verification remain the final publication steps. No outreach or connected Gmail was used. The original294 exclusion remains unchanged.

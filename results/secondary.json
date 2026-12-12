@@ -1,0 +1,146 @@
+{
+  "all": {
+    "model_scene_pairs": 384,
+    "goal_inference": {
+      "single": {
+        "correct": 732,
+        "total": 1280
+      },
+      "temporal": {
+        "correct": 937,
+        "total": 1280
+      },
+      "known_motion": {
+        "correct": 1004,
+        "total": 1280
+      }
+    },
+    "full_coverage": {
+      "single": 201,
+      "temporal": 273,
+      "known_motion": 304,
+      "nearest": 68,
+      "oracle": 384
+    }
+  },
+  "goals_3": {
+    "model_scene_pairs": 128,
+    "goal_inference": {
+      "single": {
+        "correct": 199,
+        "total": 256
+      },
+      "temporal": {
+        "correct": 205,
+        "total": 256
+      },
+      "known_motion": {
+        "correct": 212,
+        "total": 256
+      }
+    },
+    "full_coverage": {
+      "single": 85,
+      "temporal": 100,
+      "known_motion": 112,
+      "nearest": 20,
+      "oracle": 128
+    }
+  },
+  "goals_4": {
+    "model_scene_pairs": 128,
+    "goal_inference": {
+      "single": {
+        "correct": 216,
+        "total": 384
+      },
+      "temporal": {
+        "correct": 279,
+        "total": 384
+      },
+      "known_motion": {
+        "correct": 312,
+        "total": 384
+      }
+    },
+    "full_coverage": {
+      "single": 86,
+      "temporal": 103,
+      "known_motion": 104,
+      "nearest": 24,
+      "oracle": 128
+    }
+  },
+  "goals_6": {
+    "model_scene_pairs": 128,
+    "goal_inference": {
+      "single": {
+        "correct": 317,
+        "total": 640
+      },
+      "temporal": {
+        "correct": 453,
+        "total": 640
+      },
+      "known_motion": {
+        "correct": 480,
+        "total": 640
+      }
+    },
+    "full_coverage": {
+      "single": 30,
+      "temporal": 70,
+      "known_motion": 88,
+      "nearest": 24,
+      "oracle": 128
+    }
+  },
+  "noise_0.25": {
+    "model_scene_pairs": 192,
+    "goal_inference": {
+      "single": {
+        "correct": 429,
+        "total": 640
+      },
+      "temporal": {
+        "correct": 518,
+        "total": 640
+      },
+      "known_motion": {
+        "correct": 580,
+        "total": 640
+      }
+    },
+    "full_coverage": {
+      "single": 109,
+      "temporal": 144,
+      "known_motion": 172,
+      "nearest": 24,
+      "oracle": 192
+    }
+  },
+  "noise_0.75": {
+    "model_scene_pairs": 192,
+    "goal_inference": {
+      "single": {
+        "correct": 303,
+        "total": 640
+      },
+      "temporal": {
+        "correct": 419,
+        "total": 640
+      },
+      "known_motion": {
+        "correct": 424,
+        "total": 640
+      }
+    },
+    "full_coverage": {
+      "single": 92,
+      "temporal": 129,
+      "known_motion": 132,
+      "nearest": 44,
+      "oracle": 192
+    }
+  }
+}

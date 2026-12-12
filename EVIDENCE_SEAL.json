@@ -23,6 +23,8 @@
     "results/first/weights-23.json": "bbc9284ad4ff428b39c0a35c1868624779e60195d53ca75243464ddfdb499724",
     "results/FRESH_REPRODUCTION.json": "d200940e5a901a97a824162daee660f618947184a62a67dc9605e32153cf0d0a",
     "results/first-check-failure.txt": "05e4a467b177051153520023f05152d00de938a5f1b29e66aa876721a54d6db0",
-    "results/checker-precision-note.json": "ad3c4c27ecc719394428b2a7e35ae87c91d01c846e41870c1604c9d67e464a33"
+    "results/checker-precision-note.json": "ad3c4c27ecc719394428b2a7e35ae87c91d01c846e41870c1604c9d67e464a33",
+    "study/secondary.py": "7a17e98ec17c7fbc548207e692615927980d80b035a665458852d269cc53995a",
+    "results/secondary.json": "744ba890a755477f83610f397329b6d9ea9f9479b2130886a8a777e1766f92c4"
   }
 }
