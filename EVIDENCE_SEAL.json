@@ -1,0 +1,28 @@
+{
+  "sha256": {
+    "PROTOCOL.md": "475171078a939f8b60e933b08224aaf80ce37fd22d5383530d474d4264a7c9df",
+    "PAPER_SOURCE.json": "7173acec45506c368f63afcf0fc346ddcaa58d269833898c4eb9d1c2fb17f213",
+    "NATIVE_SOURCE.json": "73a06166f41cb7c002b7eb3532efd9c5527c205a9be65d424201c14516b2404f",
+    "INPUT_HASHES.json": "ad11a70aec60468e2ff849e3c863275acfd60260de78ec83897f5bd967f90edf",
+    "study/prepare_repaired.py": "e23056affd1e29433da03739ec035af91d7fab7fc5144d9f2523dac6c330d149",
+    "study/run.py": "cc096f568ad56b81820fe7d91fe405b3e87b46ca9d78b6a877767712575ff913",
+    "study/check.py": "9c74b0d2c2a2247bf1e8e3ceef712a97bdb0817af248b0b60de92bd09a7020db",
+    "study/generate.py": "51791bf0b1883262045a0918a1aca7116d8378d17d8d2aead97e1e8554e6ef64",
+    "study/native_tools.py": "dd10cfad2be02d338edd05eec23cc260f77153385ca823c6d2824004fd5d7b2f",
+    "study/repaired_preflight.py": "41d81790c58c1b8029547fe231468ecfa4c43563779c747884865f33fb89ff85",
+    "study/actor_preflight.py": "547f72cce08d8519e6e5efb2714520dd3b4d07e1e4ad04bee4084fff371a02c0",
+    "study/preflight.py": "fdb03723280cbe25c78578e4ce691de06b581720a619de875de0f1942401a7da",
+    "study/inputs/scenes.json": "0758abfa1a76d88ef7da266db8ec1d67dbbebad0c87e601ae9c7a4f42ceba83e",
+    "study/inputs/validation.json": "afcfaeddd096225bfcf5ca86bb07fc2c646faf75bdba5a7654e3de40ee8cf00f",
+    "study/inputs/train.json": "7d8431a3d9ccba0ae43bf675ad30b138f487aae4d5c775bdf902353508f763ee",
+    "results/first/weights-37.json": "33f670c8ad4699d4fc3b71205111152bc43df823dede8e17e752e2f7d6ce5da5",
+    "results/first/summary.json": "ceb986b32af1ff3cf243034333fa40bbb70f9e346dda1e5573bc3231e3e146ef",
+    "results/first/weights-11.json": "d31b42f624c3b5c64f949be9f13a9de3d4b0d2351df3145bb4fd02d3c0b2ff40",
+    "results/first/weights-53.json": "29250a5a25e174d0cd460c7560c163cb252784be1173fcd9f4eaeaf9de7df9e0",
+    "results/first/records.json": "2c47b60bc113ea638239621925fb9c2bda85209ac87ffd1002ae9bc1de704ec5",
+    "results/first/weights-23.json": "bbc9284ad4ff428b39c0a35c1868624779e60195d53ca75243464ddfdb499724",
+    "results/FRESH_REPRODUCTION.json": "d200940e5a901a97a824162daee660f618947184a62a67dc9605e32153cf0d0a",
+    "results/first-check-failure.txt": "05e4a467b177051153520023f05152d00de938a5f1b29e66aa876721a54d6db0",
+    "results/checker-precision-note.json": "ad3c4c27ecc719394428b2a7e35ae87c91d01c846e41870c1604c9d67e464a33"
+  }
+}

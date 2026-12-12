@@ -1,0 +1,11 @@
+# Teammate Trace — first frozen study
+
+Four observations improved distinct-landmark coverage over the last observation in 90 of 384 model-seed/scene pairs, tied in 276 and worsened it in 18. Full coverage occurred in 273 pairs with temporal inference versus 201 with single-frame inference. A control that knows the authored motion/noise generator reached 304; nearest-goal choice reached 68; the hidden-intention oracle reached all 384.
+
+These are 96 authored physical scenes, evaluated with four freshly trained model seeds. Repeated model/scene pairs are not independent population draws. The study uses the released inverse-attention module trained for an explicitly different supervised goal-inference task, with relative coordinates rather than unavailable learned gradient fields. It does not reproduce the paper's trained agents, attention labels, MAPPO rewards or human experiments.
+
+The extension is concrete but limited: accumulate four observed force/position pairs before planning a focal teammate's landmark. The task's other agents have distinct hidden target goals. A scripted controller executes every candidate choice through the unmodified released physics core. Temporal evidence helps on this finite grid but has 18 regressions and remains below the known-generator control. There is no general advantage or calibrated-confidence claim.
+
+An independent NumPy implementation reconstructed all 5,120 goal-probability inference calls from saved weights with maximum probability error 2.851e-7. Independent physics replay checked 235,520 agent steps, including every candidate rollout. Exhaustive terminal assignment checks agree with recorded matching coverage. The first checker failed an unjustified 1e-12 tolerance for float32 log pooling; its failure is preserved, the tolerance is now 2e-6, and all discrete choices and scores remain exact. Scientific inputs and first outcomes were not rewritten.
+
+The experiment, budget, seeds and checker were frozen before training. A complete repeat run reproduces all six scientific output files byte for byte. The native source remains unchanged; actor integration repairs are kept separately and are not used in this study's supervised network or physics.

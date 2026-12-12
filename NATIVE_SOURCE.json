@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/RuoyanLi2002/Inverse-Attention-Agents-in-Multi-Agent-Systems",
+  "pin": "8e7513a71b38b6afc4006a618bfdbc0b12afe6fe",
+  "sha256": {
+    "mappo/onpolicy/algorithms/utils/inversenet.py": "1028197fd0b7e797bd196f663bf24491fed523f3bfa2b590c086aa05bb827128",
+    "mappo/onpolicy/envs/mpe/core.py": "04653ef6d6e361b00d7c2f96ae833191063309210ba080f6501919dc4a6a5e1f"
+  },
+  "execution": "Unmodified InverseNet_Landmark and World,CPUtorch2.2.2,numpy1.26.4; author checkpoints absent, new supervised weights",
+  "repairs": "Separate build/repaired-mappo only; not used by run.py",
+  "numpy": "1.26.4",
+  "torch": "2.2.2"
+}

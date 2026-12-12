@@ -1,0 +1,26 @@
+{
+  "scenes": 96,
+  "model_seeds": 4,
+  "paired_evaluations": 384,
+  "temporal_vs_single": {
+    "wins": 90,
+    "ties": 276,
+    "losses": 18,
+    "total_coverage_change": 72
+  },
+  "full_intended_coverage": {
+    "single": 201,
+    "temporal": 273,
+    "known_motion": 304,
+    "nearest": 68,
+    "oracle": 384
+  },
+  "terminal_full_coverage": {
+    "single": 201,
+    "temporal": 273,
+    "known_motion": 304,
+    "nearest": 68,
+    "oracle": 384
+  },
+  "scope": "New supervised native inverse networks on authored coordinates and native physics; not paper RL or pretrained model results"
+}
