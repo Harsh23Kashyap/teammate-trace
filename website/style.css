@@ -73,7 +73,7 @@ select {
   font: inherit;
   color: var(--text);
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   border-radius: 8px;
   min-height: 44px;
   padding: 9px 14px;
@@ -89,7 +89,7 @@ button[aria-pressed="true"] {
 }
 button:disabled {
   opacity: 0.6;
-  cursor: wait;
+  cursor: default;
 }
 :focus-visible {
   outline: 3px solid var(--focus);
@@ -229,11 +229,11 @@ legend {
   fill: none;
   stroke: var(--peer);
   stroke-width: 0.008;
-  opacity: 0.35;
+  opacity: 0.85;
 }
 #map .focal-trail {
   stroke: var(--focal);
-  opacity: 0.65;
+  opacity: 1;
   stroke-width: 0.012;
 }
 #map .peer {
@@ -521,4 +521,33 @@ footer {
   #map text {
     font-size: 0.09px;
   }
+}
+
+#map .label-guide {
+  stroke: var(--muted);
+  stroke-width: 0.003;
+  opacity: 0.7;
+}
+.position-scroll {
+  overflow-x: auto;
+}
+.position-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.position-scroll th,
+.position-scroll td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.position-scroll caption {
+  white-space: normal;
+  text-align: left;
+  margin-bottom: 12px;
+}
+summary {
+  min-height: 44px;
 }

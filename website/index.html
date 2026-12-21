@@ -7,7 +7,11 @@
       name="description"
       content="A trained inverse-network experiment: use four observations to choose a free landmark, then replay the actual native physics."
     />
-    <title>Teammate Trace — infer a goal, leave room for a teammate</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2370465c%27/%3E%3Ccircle cx=%2710%27 cy=%2711%27 r=%274%27 fill=%27%23f4f4f5%27/%3E%3Ccircle cx=%2722%27 cy=%2721%27 r=%274%27 fill=%27%23a9d4ce%27/%3E%3Cpath d=%27M11 21h10M21 11H11%27 stroke=%27%23f4f4f5%27 stroke-width=%272%27/%3E%3C/svg%3E"
+    />
+    <title>Teammate Trace: infer a goal, leave room for a teammate</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -27,7 +31,7 @@
           <p class="lede">
             Four observations helped the learned planner cover every landmark in
             273 of 384 comparisons. One observation managed 201. Follow the
-            motion—and inspect where the extra evidence made things worse.
+            motion and inspect where the extra evidence made things worse.
           </p>
           <a href="#desk" class="action">Open the trajectory desk</a>
         </div>
@@ -47,7 +51,7 @@
         <div class="section-head">
           <div>
             <p class="eyebrow">Trajectory desk</p>
-            <h2>Read the intent. Replay the choice.</h2>
+            <h2>Compare a goal choice. Replay its path.</h2>
           </div>
           <button id="export" disabled>Download this scene</button>
         </div>
@@ -117,9 +121,29 @@
             </p>
           </div>
           <details>
-            <summary>
-              What each teammate’s inferred goal distribution says
-            </summary>
+            <summary>Read the positions at this frame</summary>
+            <div
+              class="position-scroll"
+              role="region"
+              tabindex="0"
+              aria-label="Landmark and agent coordinates"
+            >
+              <table>
+                <caption id="position-caption"></caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Map label</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">X</th>
+                    <th scope="col">Y</th>
+                  </tr>
+                </thead>
+                <tbody id="position-rows"></tbody>
+              </table>
+            </div>
+          </details>
+          <details>
+            <summary>Read the inferred goal distributions</summary>
             <p>
               These are outputs from a newly trained supervised network on
               authored relative coordinates. They have not been calibrated as

@@ -37,11 +37,24 @@ function ready(value) {
   $("workspace").hidden = !value;
   $("seed").disabled = !value;
   $("export").disabled = !value;
+  for (const id of [
+    "temporal",
+    "single",
+    "known_motion",
+    "nearest",
+    "oracle",
+    "frame",
+    "next",
+    "restart",
+    "play",
+  ])
+    $(id).disabled = !value;
 }
 function model() {
   return data.models.find((r) => r.seed === seed);
 }
 function draw() {
+  if (!data) return;
   const s = data.scene,
     r = model(),
     score = r.scores[method],
@@ -73,6 +86,7 @@ function draw() {
         .join(" "),
       class: a === 0 ? "trail focal-trail" : "trail",
     });
+  const labels = [];
   s.goals.forEach((p, i) => {
     el("circle", {
       cx: p[0],
@@ -80,7 +94,7 @@ function draw() {
       r: 0.065,
       class: i === score.choice ? "goal chosen" : "goal",
     });
-    el("text", { x: p[0] + 0.075, y: -p[1] - 0.06 }, `G${i + 1}`);
+    labels.push({ x: p[0], y: -p[1], label: `G${i + 1}` });
   });
   positions.forEach((p, i) => {
     el("circle", {
@@ -89,19 +103,43 @@ function draw() {
       r: i === 0 ? 0.05 : 0.036,
       class: i === 0 ? "focal" : "peer",
     });
-    el(
-      "text",
-      { x: p[0] + 0.045, y: -p[1] + 0.075 },
-      i === 0 ? "You" : `T${i}`,
-    );
+    labels.push({ x: p[0], y: -p[1], label: i === 0 ? "You" : `T${i}` });
   });
+  placeLabels(svg, labels, el);
   $("trajectory-text").textContent =
     `Saved native frame ${frame} of 120. Focal agent at (${positions[0][0].toFixed(3)}, ${positions[0][1].toFixed(3)}). Selected goal G${score.choice + 1}. Trails show elapsed saved motion.`;
+  $("next").disabled = frame === 120;
+  $("restart").disabled = frame === 0;
+  $("position-caption").textContent =
+    `Native frame ${frame} of 120; coordinates rounded to three decimals`;
+  $("position-rows").replaceChildren(
+    ...[
+      ...s.goals.map((p, i) => [`G${i + 1}`, "Landmark", p]),
+      ...positions.map((p, i) => [
+        i === 0 ? "You" : `T${i}`,
+        i === 0 ? "Focal agent" : "Teammate",
+        p,
+      ]),
+    ].map(([name, kind, p]) => {
+      const tr = document.createElement("tr"),
+        th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = name;
+      tr.append(th);
+      for (const value of [kind, p[0].toFixed(3), p[1].toFixed(3)]) {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.append(td);
+      }
+      return tr;
+    }),
+  );
   $("frame").value = String(frame);
   $("frame-label").textContent = `Frame ${frame} / 120`;
   $("frame").setAttribute("aria-valuetext", `Native frame ${frame} of 120`);
 }
 function render() {
+  if (!data) return;
   const s = data.scene,
     r = model(),
     score = r.scores[method],
@@ -161,10 +199,11 @@ function render() {
     $(key).setAttribute("aria-pressed", String(method === key));
   draw();
 }
-async function load() {
+async function load(focusTarget) {
   const request = ++serial;
   stop();
   ready(false);
+  data = undefined;
   $("retry").hidden = true;
   $("status").textContent =
     "Checking native trajectories and inference evidence…";
@@ -177,6 +216,7 @@ async function load() {
     frame = 0;
     ready(true);
     render();
+    focusTarget?.focus({ preventScroll: true });
     $("status").textContent =
       `Scene ${data.scene.id} of 96 · ${data.scene.goals.length} landmarks · force noise ${data.scene.sigma} · evidence verified.`;
   } catch (e) {
@@ -186,8 +226,9 @@ async function load() {
     $("retry").hidden = false;
   }
 }
-$("scene").onchange = load;
+$("scene").onchange = () => load($("scene"));
 $("seed").onchange = () => {
+  if (!data) return;
   seed = Number($("seed").value);
   stop();
   frame = 0;
@@ -195,34 +236,38 @@ $("seed").onchange = () => {
 };
 for (const key of Object.keys(names))
   $(key).onclick = () => {
+    if (!data) return;
     stop();
     method = key;
     frame = 0;
     render();
   };
 $("frame").oninput = () => {
+  if (!data) return;
   stop();
   frame = Number($("frame").value);
   draw();
 };
 $("next").onclick = () => {
+  if (!data) return;
   stop();
   frame = Math.min(120, frame + 1);
   draw();
 };
 $("restart").onclick = () => {
+  if (!data) return;
   stop();
   frame = 0;
   draw();
 };
 $("play").onclick = () => {
+  if (!data) return;
   if (timer) {
     stop();
     return;
   }
   if (motion.matches) {
-    $("motion-note").textContent =
-      "Reduced motion is enabled. Use Next frame or the slider to inspect the saved positions.";
+    motionNote();
     return;
   }
   if (frame === 120) frame = 0;
@@ -240,14 +285,24 @@ new IntersectionObserver((entries) => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stop();
 });
-motion.addEventListener("change", stop);
-$("retry").onclick = () => (index ? load() : start());
+function motionNote() {
+  $("motion-note").textContent = motion.matches
+    ? "Reduced motion is enabled. Use Next frame or the slider to inspect the saved positions."
+    : "Playback steps through saved native positions. It does not run a new model or interpolate a new trajectory.";
+}
+motion.addEventListener("change", () => {
+  stop();
+  motionNote();
+});
+motionNote();
+$("retry").onclick = () => (index ? load($("scene")) : start($("scene")));
 $("theme").onclick = () => {
   $("theme").textContent = document.body.classList.toggle("dark")
     ? "Light view"
     : "Dark view";
 };
 $("export").onclick = () => {
+  if (!data || $("export").disabled) return;
   stop();
   const r = model(),
     s = data.scene,
@@ -284,7 +339,7 @@ $("export").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
-async function start() {
+async function start(focusTarget) {
   try {
     index = await read(
       "index.json",
@@ -305,15 +360,112 @@ async function start() {
           b.textContent = `Scene ${c.id} · ${c.regressions} seed${c.regressions === 1 ? "" : "s"}`;
           b.onclick = () => {
             $("scene").value = String(c.id - 1);
-            load();
+            load(b);
           };
           return b;
         }),
     );
-    await load();
+    await load(focusTarget);
   } catch (e) {
     $("status").textContent = `Cannot load evidence index: ${e.message}`;
     $("retry").hidden = false;
   }
 }
+function placeLabels(svg, labels, el) {
+  const scale =
+    Math.min(
+      svg.getBoundingClientRect().width,
+      svg.getBoundingClientRect().height,
+    ) / 2.24;
+  const occupied = [],
+    edge = 1.1,
+    gap = 3 / scale;
+  for (const label of labels) {
+    const text = el(
+      "text",
+      { x: 0, y: 0, "text-anchor": "middle", "dominant-baseline": "middle" },
+      label.label,
+    );
+    text.style.fontSize = `${14 / scale}px`;
+    const box = text.getBBox(),
+      width = box.width,
+      height = box.height;
+    const choices = [];
+    for (const radius of [16, 28, 40, 52, 64, 80])
+      for (let i = 0; i < 16; i++) {
+        const angle = (i * Math.PI) / 8;
+        const x = Math.max(
+          -edge + width / 2,
+          Math.min(
+            edge - width / 2,
+            label.x + (radius / scale) * Math.cos(angle),
+          ),
+        );
+        const y = Math.max(
+          -edge + height / 2,
+          Math.min(
+            edge - height / 2,
+            label.y + (radius / scale) * Math.sin(angle),
+          ),
+        );
+        const candidate = {
+          x: x - width / 2 - gap / 2,
+          y: y - height / 2 - gap / 2,
+          width: width + gap,
+          height: height + gap,
+        };
+        const overlap = occupied.reduce(
+          (sum, b) =>
+            sum +
+            Math.max(
+              0,
+              Math.min(candidate.x + candidate.width, b.x + b.width) -
+                Math.max(candidate.x, b.x),
+            ) *
+              Math.max(
+                0,
+                Math.min(candidate.y + candidate.height, b.y + b.height) -
+                  Math.max(candidate.y, b.y),
+              ),
+          0,
+        );
+        const obstruction = labels.reduce(
+          (sum, p) =>
+            sum +
+            Number(
+              p.x > candidate.x &&
+                p.x < candidate.x + candidate.width &&
+                p.y > candidate.y &&
+                p.y < candidate.y + candidate.height,
+            ),
+          0,
+        );
+        choices.push({
+          x,
+          y,
+          candidate,
+          score:
+            overlap * 1e6 +
+            obstruction * 100 +
+            Math.hypot(x - label.x, y - label.y),
+        });
+      }
+    choices.sort((a, b) => a.score - b.score);
+    const best = choices[0];
+    occupied.push(best.candidate);
+    const guide = el("line", {
+      x1: label.x,
+      y1: label.y,
+      x2: best.x,
+      y2: best.y,
+      class: "label-guide",
+    });
+    svg.insertBefore(guide, text);
+    text.setAttribute("x", best.x - box.x - width / 2);
+    text.setAttribute("y", best.y - box.y - height / 2);
+  }
+}
+new ResizeObserver(() => {
+  if (data && !$("workspace").hidden) draw();
+}).observe($("map"));
 start();
