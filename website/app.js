@@ -204,7 +204,7 @@ async function load(focusTarget) {
   stop();
   ready(false);
   data = undefined;
-  $("retry").hidden = true;
+  if ($("retry").getAttribute("aria-disabled") !== "true") $("retry").hidden = true;
   $("status").textContent =
     "Checking native trajectories and inference evidence…";
   try {
@@ -295,7 +295,21 @@ motion.addEventListener("change", () => {
   motionNote();
 });
 motionNote();
-$("retry").onclick = () => (index ? load($("scene")) : start($("scene")));
+$("retry").onclick = async () => {
+  const retry = $("retry");
+  if (retry.getAttribute("aria-disabled") === "true") return;
+  retry.setAttribute("aria-disabled", "true");
+  try {
+    if (index) await load();
+    else await start();
+    if (data) {
+      if (document.activeElement === retry) $("scene").focus({ preventScroll: true });
+      retry.hidden = true;
+    }
+  } finally {
+    retry.removeAttribute("aria-disabled");
+  }
+};
 $("theme").onclick = () => {
   $("theme").textContent = document.body.classList.toggle("dark")
     ? "Light view"

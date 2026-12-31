@@ -551,3 +551,22 @@ footer {
 summary {
   min-height: 44px;
 }
+
+@media (max-width: 400px) {
+  .controls label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .controls label {
+    min-width: 0;
+    max-width: 100%;
+    overflow: clip;
+    overflow-clip-margin: 4px;
+  }
+  .controls select {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
